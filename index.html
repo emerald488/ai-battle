@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Battle: GigaChat vs Claude vs ChatGPT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0f0f23 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .hero p { color: #888; font-size: 1.1rem; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .card.giga { border-top: 4px solid #ff6b6b; }
+        .card.claude { border-top: 4px solid #a855f7; }
+        .card.gpt { border-top: 4px solid #4ecdc4; }
+        .card h2 { font-size: 1.8rem; margin-bottom: 8px; }
+        .card .company { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+        .specs { list-style: none; }
+        .specs li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+        .specs li:last-child { border: none; }
+        .label { color: #888; }
+        .value { font-weight: 600; }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 15px;
+        }
+        .badge.best { background: linear-gradient(90deg, #4ecdc4, #44a08d); }
+        .badge.code { background: linear-gradient(90deg, #a855f7, #6366f1); }
+        .badge.rus { background: linear-gradient(90deg, #ff6b6b, #ee5a5a); }
+        .comparison {
+            margin-top: 60px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 40px;
+        }
+        .comparison h2 { text-align: center; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        th { color: #888; font-weight: 500; }
+        .win { color: #4ecdc4; }
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #444;
+            font-size: 0.9rem;
+        }
+        footer a { color: #a855f7; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>⚔️ AI Battle 2025</h1>
+        <p>Сравнение топовых нейросетей: GigaChat, Claude, ChatGPT</p>
+    </div>
+    
+    <div class="container">
+        <div class="grid">
+            <div class="card giga">
+                <h2>🇷🇺 GigaChat</h2>
+                <div class="company">Сбер, Россия</div>
+                <ul class="specs">
+                    <li><span class="label">Контекст</span><span class="value">32K токенов</span></li>
+                    <li><span class="label">Русский язык</span><span class="value win">★★★★★</span></li>
+                    <li><span class="label">Код</span><span class="value">★★★☆☆</span></li>
+                    <li><span class="label">Цена</span><span class="value">Бесплатно / Pro</span></li>
+                    <li><span class="label">API</span><span class="value">Да</span></li>
+                </ul>
+                <span class="badge rus">Лучший русский</span>
+            </div>
+            
+            <div class="card claude">
+                <h2>🧠 Claude</h2>
+                <div class="company">Anthropic, США</div>
+                <ul class="specs">
+                    <li><span class="label">Контекст</span><span class="value win">200K токенов</span></li>
+                    <li><span class="label">Русский язык</span><span class="value">★★★★☆</span></li>
+                    <li><span class="label">Код</span><span class="value win">★★★★★</span></li>
+                    <li><span class="label">Цена</span><span class="value">$20/мес</span></li>
+                    <li><span class="label">API</span><span class="value">Да</span></li>
+                </ul>
+                <span class="badge code">Лучший для кода</span>
+            </div>
+            
+            <div class="card gpt">
+                <h2>💬 ChatGPT</h2>
+                <div class="company">OpenAI, США</div>
+                <ul class="specs">
+                    <li><span class="label">Контекст</span><span class="value">128K токенов</span></li>
+                    <li><span class="label">Русский язык</span><span class="value">★★★★☆</span></li>
+                    <li><span class="label">Код</span><span class="value">★★★★☆</span></li>
+                    <li><span class="label">Цена</span><span class="value">$20/мес</span></li>
+                    <li><span class="label">API</span><span class="value">Да</span></li>
+                </ul>
+                <span class="badge best">Самый популярный</span>
+            </div>
+        </div>
+        
+        <div class="comparison">
+            <h2>📊 Детальное сравнение</h2>
+            <table>
+                <tr>
+                    <th>Критерий</th>
+                    <th>GigaChat</th>
+                    <th>Claude</th>
+                    <th>ChatGPT</th>
+                </tr>
+                <tr>
+                    <td>Понимание контекста</td>
+                    <td>Хорошо</td>
+                    <td class="win">Лучший</td>
+                    <td>Отлично</td>
+                </tr>
+                <tr>
+                    <td>Генерация кода</td>
+                    <td>Средне</td>
+                    <td class="win">Лучший</td>
+                    <td>Отлично</td>
+                </tr>
+                <tr>
+                    <td>Креатив / Тексты</td>
+                    <td>Отлично</td>
+                    <td>Отлично</td>
+                    <td class="win">Лучший</td>
+                </tr>
+                <tr>
+                    <td>Работа с файлами</td>
+                    <td>Ограничено</td>
+                    <td class="win">Лучший</td>
+                    <td>Хорошо</td>
+                </tr>
+                <tr>
+                    <td>Безопасность</td>
+                    <td>Высокая</td>
+                    <td class="win">Лучший</td>
+                    <td>Высокая</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    
+    <footer>
+        Создано за 30 секунд с помощью <a href="https://github.com/anthropics/claude-code">Claude</a> ⚔️
+    </footer>
+</body>
+</html>
